@@ -1,10 +1,14 @@
-import { useEffect } from 'react';
+import { useEffect, ReactNode } from 'react';
 import { useDispatch } from 'react-redux';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../../config/firebase';
 import { setUser } from '../../store/authSlice';
 
-function AuthListener({ children }) {
+interface AuthListenerProps {
+  children: ReactNode;
+}
+
+function AuthListener({ children }: AuthListenerProps) {
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -22,7 +26,7 @@ function AuthListener({ children }) {
     return unsubscribe;
   }, [dispatch]);
 
-  return children;
+  return <>{children}</>;
 }
 
 export default AuthListener;

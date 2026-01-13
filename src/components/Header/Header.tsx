@@ -3,31 +3,33 @@ import { useSelector, useDispatch } from 'react-redux';
 import Button from '../Button/Button';
 import { selectCartItemCount } from '../../store/cartSlice';
 import { selectCurrentUser, logoutUser } from '../../store/authSlice';
+import type { RootState } from '../../types';
+import type { AppDispatch } from '../../store/store';
 import './Header.css';
 import logoSrc from '../../assets/icons/logo.svg';
 import cartSrc from '../../assets/icons/cart-icon.svg';
 
 function Header() {
-  const dispatch = useDispatch();
-  const cartCount = useSelector(selectCartItemCount);
-  const currentUser = useSelector(selectCurrentUser);
+  const dispatch = useDispatch<AppDispatch>();
+  const cartCount = useSelector((state: RootState) => selectCartItemCount(state));
+  const currentUser = useSelector((state: RootState) => selectCurrentUser(state));
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleNavClick = (path) => {
+  const handleNavClick = (path: string): void => {
     navigate(path);
   };
 
-  const handleCartClick = () => {
+  const handleCartClick = (): void => {
     navigate('/order');
   };
 
-  const handleLogout = () => {
+  const handleLogout = (): void => {
     dispatch(logoutUser());
     navigate('/');
   };
 
-  const isActive = (path) => {
+  const isActive = (path: string): boolean => {
     return location.pathname === path;
   };
 

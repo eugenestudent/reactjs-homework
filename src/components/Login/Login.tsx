@@ -1,21 +1,23 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { loginUser, signupUser, clearError, selectAuthLoading, selectAuthError, selectCurrentUser } from '../../store/authSlice';
 import Button from '../Button/Button';
+import type { RootState } from '../../types';
+import type { AppDispatch } from '../../store/store';
 import './Login.css';
 
 function Login() {
-  const [isSignup, setIsSignup] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [localError, setLocalError] = useState('');
+  const [isSignup, setIsSignup] = useState<boolean>(false);
+  const [email, setEmail] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
+  const [localError, setLocalError] = useState<string>('');
   
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
-  const loading = useSelector(selectAuthLoading);
-  const authError = useSelector(selectAuthError);
-  const currentUser = useSelector(selectCurrentUser);
+  const loading = useSelector((state: RootState) => selectAuthLoading(state));
+  const authError = useSelector((state: RootState) => selectAuthError(state));
+  const currentUser = useSelector((state: RootState) => selectCurrentUser(state));
 
   useEffect(() => {
     if (currentUser) {
@@ -23,11 +25,12 @@ function Login() {
     }
   }, [currentUser, navigate]);
 
-  async function handleSubmit(e) {
+  function handleSubmit(e: FormEvent<HTMLFormElement>): void {
     e.preventDefault();
 
     if (!email || !password) {
-      return setLocalError('Please fill in all fields');
+      setLocalError('Please fill in all fields');
+      return;
     }
 
     setLocalError('');
@@ -40,7 +43,7 @@ function Login() {
     }
   }
 
-  const handleCancel = () => {
+  const handleCancel = (): void => {
     navigate('/');
   };
 

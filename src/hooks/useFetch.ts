@@ -1,10 +1,20 @@
 import { useState } from 'react';
 
-function useFetch() {
-  const [loading, setLoading] = useState(false);
-  const [data, setData] = useState(null);
+interface FetchOptions extends RequestInit {
+  body?: string;
+}
 
-  const fetchData = async (url, options = {}) => {
+interface UseFetchReturn<T> {
+  loading: boolean;
+  data: T | null;
+  fetchData: (url: string, options?: FetchOptions) => Promise<T>;
+}
+
+function useFetch<T = unknown>(): UseFetchReturn<T> {
+  const [loading, setLoading] = useState<boolean>(false);
+  const [data, setData] = useState<T | null>(null);
+
+  const fetchData = async (url: string, options: FetchOptions = {}): Promise<T> => {
     setLoading(true);
     setData(null);
 
@@ -26,7 +36,7 @@ function useFetch() {
       throw new Error(`HTTP Error: ${response.status}`);
     }
 
-    const result = await response.json();
+    const result: T = await response.json();
     setData(result);
     setLoading(false);
     return result;
