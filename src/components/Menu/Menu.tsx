@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Button from '../Button/Button';
-import MenuItem from '../MenuItem/MenuItem';
+import MenuItemComponent from '../MenuItem/MenuItem';
 import {
   fetchMenuItems,
   setSelectedCategory,
@@ -11,24 +11,26 @@ import {
   selectVisibleItems,
   selectHasMoreItems,
 } from '../../store/menuSlice';
+import type { RootState } from '../../types';
+import type { AppDispatch } from '../../store/store';
 import './Menu.css';
 
 function Menu() {
-  const dispatch = useDispatch();
-  const loading = useSelector(selectMenuLoading);
-  const selectedCategory = useSelector(selectSelectedCategory);
-  const visibleItems = useSelector(selectVisibleItems);
-  const hasMoreItems = useSelector(selectHasMoreItems);
+  const dispatch = useDispatch<AppDispatch>();
+  const loading = useSelector((state: RootState) => selectMenuLoading(state));
+  const selectedCategory = useSelector((state: RootState) => selectSelectedCategory(state));
+  const visibleItems = useSelector((state: RootState) => selectVisibleItems(state));
+  const hasMoreItems = useSelector((state: RootState) => selectHasMoreItems(state));
 
   useEffect(() => {
     dispatch(fetchMenuItems());
   }, [dispatch]);
 
-  const handleCategoryChange = (category) => {
+  const handleCategoryChange = (category: string): void => {
     dispatch(setSelectedCategory(category));
   };
 
-  const handleSeeMore = () => {
+  const handleSeeMore = (): void => {
     dispatch(showMoreItems());
   };
 
@@ -83,7 +85,7 @@ function Menu() {
 
         <div className="menu-grid">
           {visibleItems.map((item) => (
-            <MenuItem 
+            <MenuItemComponent 
               key={item.id} 
               item={item} 
             />

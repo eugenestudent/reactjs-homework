@@ -2,19 +2,20 @@ import { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import Button from '../Button/Button';
 import { selectCartItems, removeFromCart } from '../../store/cartSlice';
+import type { RootState } from '../../types';
 import './Order.css';
 
 function Order() {
   const dispatch = useDispatch();
-  const cartItems = useSelector(selectCartItems);
-  const [street, setStreet] = useState('');
-  const [house, setHouse] = useState('');
+  const cartItems = useSelector((state: RootState) => selectCartItems(state));
+  const [street, setStreet] = useState<string>('');
+  const [house, setHouse] = useState<string>('');
 
-  const handleRemove = (itemId) => {
+  const handleRemove = (itemId: string): void => {
     dispatch(removeFromCart(itemId));
   };
 
-  const handleOrder = () => {
+  const handleOrder = (): void => {
     alert('Order placed successfully. Thank you for your order!');
   };
 

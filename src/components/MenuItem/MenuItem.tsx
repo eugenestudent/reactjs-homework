@@ -1,16 +1,23 @@
+import { FormEvent } from 'react';
 import { useDispatch } from 'react-redux';
 import Button from '../Button/Button';
 import { addToCart } from '../../store/cartSlice';
+import type { MenuItem } from '../../types';
 import './MenuItem.css';
 
-function MenuItem({ item }) {
+interface MenuItemProps {
+  item: MenuItem;
+}
+
+function MenuItemComponent({ item }: MenuItemProps) {
   const dispatch = useDispatch();
 
-  const handleSubmit = (event) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
     event.preventDefault();
     
-    const formData = new FormData(event.target);
-    const quantity = parseInt(formData.get('quantity') || 1);
+    const formData = new FormData(event.currentTarget);
+    const quantityValue = formData.get('quantity');
+    const quantity = parseInt(quantityValue as string || '1', 10);
     
     if (quantity > 0) {
       dispatch(addToCart({ item, quantity }));
@@ -55,4 +62,4 @@ function MenuItem({ item }) {
   );
 }
 
-export default MenuItem;
+export default MenuItemComponent;

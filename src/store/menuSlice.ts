@@ -1,9 +1,10 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
+import type { MenuState, MenuItem, RootState } from '../types';
 
 const INITIAL_ITEMS_COUNT = 6;
 const ITEMS_INCREMENT = 6;
 
-export const fetchMenuItems = createAsyncThunk(
+export const fetchMenuItems = createAsyncThunk<MenuItem[], void, { rejectValue: string }>(
   'menu/fetchMenuItems',
   async (_, { rejectWithValue }) => {
     try {
@@ -25,12 +26,12 @@ export const fetchMenuItems = createAsyncThunk(
       
       return await response.json();
     } catch (error) {
-      return rejectWithValue(error.message);
+      return rejectWithValue((error as Error).message);
     }
   }
 );
 
-const initialState = {
+const initialState: MenuState = {
   items: [],
   loading: false,
   error: null,
@@ -42,7 +43,7 @@ const menuSlice = createSlice({
   name: 'menu',
   initialState,
   reducers: {
-    setSelectedCategory: (state, action) => {
+    setSelectedCategory: (state, action: PayloadAction<string>) => {
       state.selectedCategory = action.payload;
       state.visibleCount = INITIAL_ITEMS_COUNT;
     },
@@ -62,32 +63,32 @@ const menuSlice = createSlice({
       })
       .addCase(fetchMenuItems.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.payload;
+        state.error = action.payload ?? null;
       });
   },
 });
 
 export const { setSelectedCategory, showMoreItems } = menuSlice.actions;
 
-export const selectMenuItems = (state) => state.menu.items;
-export const selectMenuLoading = (state) => state.menu.loading;
-export const selectMenuError = (state) => state.menu.error;
-export const selectSelectedCategory = (state) => state.menu.selectedCategory;
-export const selectVisibleCount = (state) => state.menu.visibleCount;
+export const selectMenuItems = (state: RootState): MenuItem[] => state.menu.items;
+export const selectMenuLoading = (state: RootState): boolean => state.menu.loading;
+export const selectMenuError = (state: RootState): string | null => state.menu.error;
+export const selectSelectedCategory = (state: RootState): string => state.menu.selectedCategory;
+export const selectVisibleCount = (state: RootState): number => state.menu.visibleCount;
 
-export const selectFilteredItems = (state) => {
+export const selectFilteredItems = (state: RootState): MenuItem[] => {
   const items = state.menu.items;
   const category = state.menu.selectedCategory;
   return items.filter(item => item.category === category);
 };
 
-export const selectVisibleItems = (state) => {
+export const selectVisibleItems = (state: RootState): MenuItem[] => {
   const filteredItems = selectFilteredItems(state);
   const visibleCount = state.menu.visibleCount;
   return filteredItems.slice(0, visibleCount);
 };
 
-export const selectHasMoreItems = (state) => {
+export const selectHasMoreItems = (state: RootState): boolean => {
   const filteredItems = selectFilteredItems(state);
   const visibleCount = state.menu.visibleCount;
   return visibleCount < filteredItems.length;

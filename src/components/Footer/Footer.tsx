@@ -3,11 +3,12 @@ import logoSrc from '../../assets/icons/logo.svg';
 import instagramSrc from '../../assets/icons/instagram.svg';
 import twitterSrc from '../../assets/icons/twitter.svg';
 import youtubeSrc from '../../assets/icons/youtube.svg';
+import type { SocialMedia } from '../../types';
 
-const companyLinks = ['Home', 'Order', 'FAQ', 'Contact'];
-const templateLinks = ['Style Guide', 'Changelog', 'Licence', 'Webflow University'];
-const flowbaseLinks = ['More Cloneables'];
-const socialMedia = [
+const companyLinks: string[] = ['Home', 'Order', 'FAQ', 'Contact'];
+const templateLinks: string[] = ['Style Guide', 'Changelog', 'Licence', 'Webflow University'];
+const flowbaseLinks: string[] = ['More Cloneables'];
+const socialMedia: SocialMedia[] = [
   { name: 'Instagram', icon: instagramSrc, url: '#' },
   { name: 'Twitter', icon: twitterSrc, url: '#' },
   { name: 'YouTube', icon: youtubeSrc, url: '#' }
