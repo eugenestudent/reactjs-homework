@@ -10,34 +10,39 @@
 }
 
 .button-primary {
-  background-color: #35B8BE;
-  color: #FFFFFF;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
   border: none;
 }
 
 .button-primary:hover {
-  background-color: #2da3a9;
+  background-color: var(--color-primary-hover);
   transform: translateY(-2px);
 }
 
 .button-secondary {
-  background-color: #FFFFFF;
-  color: #546285;
-  border: 1px solid #E5E5E5;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
 }
 
 .button-secondary:hover:not(.button-active) {
-  border-color: #35B8BE;
-  color: #35B8BE;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .button-secondary.button-active {
-  color: #35B8BE;
-  border-color: #35B8BE !important;
-  background-color: #FFFFFF;
+  color: var(--color-primary);
+  border-color: var(--color-primary) !important;
+  background-color: var(--color-bg-primary);
 }
 
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

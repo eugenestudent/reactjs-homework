@@ -3,6 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import Button from '../Button/Button';
 import { selectCartItemCount } from '../../store/cartSlice';
 import { selectCurrentUser, logoutUser } from '../../store/authSlice';
+import { useTheme } from '../../context/ThemeContext';
 import type { RootState } from '../../types';
 import type { AppDispatch } from '../../store/store';
 import './Header.css';
@@ -13,6 +14,7 @@ function Header() {
   const dispatch = useDispatch<AppDispatch>();
   const cartCount = useSelector((state: RootState) => selectCartItemCount(state));
   const currentUser = useSelector((state: RootState) => selectCurrentUser(state));
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -82,6 +84,17 @@ function Header() {
               Login
             </Button>
           )}
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+          >
+            <span aria-hidden="true">{theme === 'light' ? '🌙' : '☀️'}</span>
+            <span className="theme-toggle-sr-only">
+              {theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            </span>
+          </button>
         </nav>
 
         <div className="cart-container" onClick={handleCartClick} style={{ cursor: 'pointer' }}>

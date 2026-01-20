@@ -1,4 +1,60 @@
+:root {
+  --color-primary: #35B8BE;
+  --color-primary-hover: #2da3a9;
+  
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F5FBFC;
+  --color-bg-footer: #E8F6F8;
+  --color-bg-input: #FFFFFF;
+  
+  --color-text-primary: #08090A;
+  --color-text-secondary: #546285;
+  --color-text-dark: #28224B;
+  --color-text-inverse: #FFFFFF;
+  
+  --color-border: #E5E5E5;
+  --color-border-light: rgba(126, 130, 143, 0.09);
+  
+  --color-error: #e74c3c;
+  --color-success: #27ae60;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+  
+  --color-tooltip-bg: #08090A;
+  --color-tooltip-text: #FFFFFF;
+}
+
+[data-theme="dark"] {
+
+  --color-primary: #4ECDD3;
+  --color-primary-hover: #3BBBC1;
+
+  --color-bg-primary: #1A1A2E;
+  --color-bg-secondary: #16213E;
+  --color-bg-footer: #1A1A2E;
+  --color-bg-input: #252542;
+
+  --color-text-primary: #F0F0F0;
+  --color-text-secondary: #B8C1D1;
+  --color-text-dark: #E8E8E8;
+  --color-text-inverse: #1A1A2E;
+
+  --color-border: #3A3A5C;
+  --color-border-light: rgba(255, 255, 255, 0.1);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+  --color-tooltip-bg: #F0F0F0;
+  --color-tooltip-text: #1A1A2E;
+}
+
 body {
   font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  color: #28224B;
+  color: var(--color-text-dark);
+  background-color: var(--color-bg-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
