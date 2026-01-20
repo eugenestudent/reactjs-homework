@@ -13,9 +13,10 @@
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: #F5FBFC;
+  background-color: var(--color-bg-secondary);
   clip-path: polygon(0 5%, 100% 0, 100% 100%, 0% 100%);
   z-index: 1;
+  transition: background-color 0.3s ease;
 }
 
 .login-page-title {
@@ -23,7 +24,7 @@
   z-index: 2;
   font-size: 2.5rem;
   font-weight: 300;
-  color: #35B8BE;
+  color: var(--color-primary);
   margin-top: 2rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -33,21 +34,26 @@
 .login-container {
   position: relative;
   z-index: 2;
-  background-color: #FFFFFF;
+  background-color: var(--color-bg-primary);
   padding: 2rem 3rem;
   border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   width: 100%;
   max-width: 600px;
+  transition: background-color 0.3s ease;
 }
 
 .login-error {
   background-color: #fee;
-  color: #c33;
+  color: var(--color-error);
   padding: 0.75rem;
   border-radius: 4px;
   margin-bottom: 1rem;
   font-size: 0.875rem;
+}
+
+[data-theme="dark"] .login-error {
+  background-color: rgba(231, 76, 60, 0.15);
 }
 
 .login-form {
@@ -64,24 +70,33 @@
 
 .form-group label {
   font-size: 0.9rem;
-  color: #546285;
+  color: var(--color-text-secondary);
   font-weight: 500;
   min-width: 100px;
   text-align: left;
+  transition: color 0.3s ease;
 }
 
 .form-group input {
   flex: 1;
   padding: 0.75rem;
-  border: 1px solid #E5E5E5;
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   font-size: 1rem;
-  transition: border-color 0.3s ease;
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary);
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
 .form-group input:focus {
-  outline: none;
-  border-color: #35B8BE;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+}
+
+.form-group input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.7;
 }
 
 .form-actions {
@@ -94,16 +109,17 @@
 .login-toggle {
   margin-top: 2rem;
   text-align: center;
-  color: #546285;
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #E5E5E5;
+  border-top: 1px solid var(--color-border);
+  transition: color 0.3s ease, border-color 0.3s ease;
 }
 
 .toggle-button {
   background: none;
   border: none;
-  color: #35B8BE;
+  color: var(--color-primary);
   font-weight: 500;
   cursor: pointer;
   text-decoration: underline;
@@ -111,7 +127,12 @@
 }
 
 .toggle-button:hover {
-  color: #2da3a9;
+  color: var(--color-primary-hover);
+}
+
+.toggle-button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
@@ -138,4 +159,3 @@
     font-size: 1.75rem;
   }
 }
-

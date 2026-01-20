@@ -5,7 +5,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 6rem 2rem 2rem 2rem;;
+  padding: 6rem 2rem 2rem 2rem;
 }
 
 .order-background-shape {
@@ -13,15 +13,16 @@
   top: 0px;
   width: 100%;
   height: 100%;
-  background-color: #F5FBFC;
+  background-color: var(--color-bg-secondary);
   clip-path: polygon(0 5%, 100% 0, 100% 100%, 0% 100%);
   z-index: -1;
+  transition: background-color 0.3s ease;
 }
 
 .order-page-title {
   font-size: 2.5rem;
   font-weight: 200;
-  color: #35B8BE;
+  color: var(--color-primary);
   margin-bottom: 2rem;
   letter-spacing: 1px;
 }
@@ -34,11 +35,12 @@
 .order-empty {
   text-align: center;
   font-size: 1.1rem;
-  color: #546285;
+  color: var(--color-text-secondary);
   padding: 2rem;
-  background-color: #FFFFFF;
+  background-color: var(--color-bg-primary);
   border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .order-items {
@@ -52,9 +54,10 @@
   align-items: center;
   gap: 1.5rem;
   padding: 1.5rem 2rem;
-  background-color: #FFFFFF;
+  background-color: var(--color-bg-primary);
   border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.3s ease;
 }
 
 .order-item-image {
@@ -75,25 +78,27 @@
   flex: 1;
   font-size: 0.95rem;
   font-weight: 400;
-  color: #333;
+  color: var(--color-text-primary);
+  transition: color 0.3s ease;
 }
 
 .order-item-price {
   font-size: 0.9rem;
-  color: #35B8BE;
+  color: var(--color-primary);
   min-width: 80px;
 }
 
 .order-item-quantity {
   width: 50px;
   padding: 8px;
-  border: 1px solid #E5E5E5;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   font-size: 0.9rem;
   text-align: center;
-  color: #999;
-  background-color: #f5f5f5;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-secondary);
   cursor: not-allowed;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .order-item-quantity::-webkit-outer-spin-button,
@@ -103,9 +108,9 @@
 }
 
 .order-item-remove {
-  background-color: #35B8BE;
+  background-color: var(--color-primary);
   border: none;
-  color: #FFFFFF;
+  color: var(--color-text-inverse);
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -115,7 +120,12 @@
 }
 
 .order-item-remove:hover {
-  background-color: #2da3a9;
+  background-color: var(--color-primary-hover);
+}
+
+.order-item-remove:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .order-form {
@@ -136,23 +146,26 @@
 .form-row label {
   min-width: 60px;
   font-size: 0.9rem;
-  color: #546285;
+  color: var(--color-text-secondary);
   text-align: right;
+  transition: color 0.3s ease;
 }
 
 .form-row input {
   width: 350px;
   padding: 8px 12px;
-  border: 1px solid #c3c3c3b2;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   font-size: 0.9rem;
-  background-color: rgba(182, 182, 182, 0.05) ;
-  color: #28224B;
+  background-color: var(--color-bg-input);
+  color: var(--color-text-dark);
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .form-row input:focus {
-  outline: none;
-  border-color: #35B8BE;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
 }
 
 .order-actions {
@@ -195,4 +208,3 @@
     width: 100%;
   }
 }
-

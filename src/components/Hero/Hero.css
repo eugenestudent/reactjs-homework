@@ -12,9 +12,10 @@
   top: 0px;
   width: 100%;
   height: 100%;
-  background-color: #F5FBFC;
+  background-color: var(--color-bg-secondary);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 11% 75%);
   z-index: 1;
+  transition: background-color 0.3s ease;
 }
 
 .hero-container {
@@ -44,25 +45,27 @@
   line-height: 1.1;
   margin-bottom: 1.5rem;
   letter-spacing: 1.8px;
-  color: #08090A;
+  color: var(--color-text-primary);
+  transition: color 0.3s ease;
 }
 
 .hero-title-highlight {
-  color: #35B8BE;
+  color: var(--color-primary);
 }
 
 .hero-description {
   font-size: 1.1rem;
   line-height: 1.6;
-  color: #546285;
+  color: var(--color-text-secondary);
   font-weight: 400;
   margin-bottom: 2.5rem;
   max-width: 90%;
+  transition: color 0.3s ease;
 }
 
 .hero-cta-button {
-  background-color: #35B8BE;
-  color: white;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
   border: none;
   padding: 16px 32px;
   font-size: 1.1rem;
@@ -75,8 +78,13 @@
 }
 
 .hero-cta-button:hover {
-  background-color: #2da3a9;
+  background-color: var(--color-primary-hover);
   transform: translateY(-2px);
+}
+
+.hero-cta-button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .hero-trustpilot {
@@ -93,6 +101,11 @@
 .trustpilot-logo {
   height: 1.5rem;
   width: auto;
+  transition: filter 0.3s ease;
+}
+
+[data-theme="dark"] .trustpilot-logo {
+  filter: brightness(0) invert(1);
 }
 
 .trustpilot-rating {
@@ -103,13 +116,14 @@
 
 .rating-score {
   font-weight: 400;
-  color: #35B8BE;
+  color: var(--color-primary);
   font-size: 1rem;
 }
 
 .rating-text {
-  color: #08090A;
+  color: var(--color-text-primary);
   font-size: 0.9rem;
+  transition: color 0.3s ease;
 }
 
 .hero-image {
@@ -138,7 +152,7 @@
 .hero-main-image::after {
   content: "🍔 📱";
   font-size: 4rem;
-  color: white;
+  color: var(--color-text-inverse);
 }
 
 @media (max-width: 1024px) {

@@ -9,9 +9,10 @@
   top: 0px;
   width: 100%;
   height: 100%;
-  background-color: #F5FBFC;
+  background-color: var(--color-bg-secondary);
   clip-path: polygon(0 5%, 100% 0, 100% 100%, 0% 100%);
   z-index: 1;
+  transition: background-color 0.3s ease;
 }
 
 .menu-container {
@@ -33,25 +34,26 @@
   font-weight: 300;
   line-height: 1.2;
   margin-bottom: 1rem;
-  color: #35B8BE;
+  color: var(--color-primary);
   letter-spacing: 1px;
 }
 
 .menu-subtitle {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #546285;
+  color: var(--color-text-secondary);
   max-width: 440px;
   margin: 0 auto;
   letter-spacing: 0.8px;
+  transition: color 0.3s ease;
 }
 
 .menu-link {
-  color: #35B8BE;
+  color: var(--color-primary);
 }
 
 .menu-link:hover {
-  color: #2da3a9;
+  color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
@@ -63,8 +65,8 @@
 .phone-tooltip {
   visibility: hidden;
   opacity: 0;
-  background-color: black;
-  color: #FFFFFF;
+  background-color: var(--color-tooltip-bg);
+  color: var(--color-tooltip-text);
   text-align: center;
   padding: 8px 12px;
   border-radius: 6px;
@@ -87,7 +89,7 @@
   margin-left: -5px;
   border-width: 5px;
   border-style: solid;
-  border-color: #08090A transparent transparent transparent;
+  border-color: var(--color-tooltip-bg) transparent transparent transparent;
 }
 
 .phone-tooltip-wrapper:hover .phone-tooltip {
@@ -106,23 +108,28 @@
   padding: 12px 40px;
   font-size: 1rem;
   font-weight: 500;
-  border: 1px solid #E5E5E5;
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   background-color: transparent;
-  color: #546285;
+  color: var(--color-text-secondary);
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
 .category-button-active {
-  background-color: #35B8BE;
-  color: #FFFFFF;
-  border-color: #35B8BE;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary);
 }
 
 .category-button:hover:not(.category-button-active) {
-  border-color: #35B8BE;
-  color: #35B8BE;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.category-button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .menu-grid {
@@ -140,8 +147,8 @@
 
 .menu-see-more-button {
   padding: 14px 30px;
-  background-color: #35B8BE;
-  color: #FFFFFF;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
   border: none;
   border-radius: 4px;
   font-size: 0.8rem;
@@ -150,21 +157,26 @@
 }
 
 .menu-see-more-button:hover {
-  background-color: #2da3a9;
+  background-color: var(--color-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(53, 184, 190, 0.3);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-see-more-button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .menu-loading,
 .menu-error {
   text-align: center;
   font-size: 1.1rem;
-  color: #546285;
+  color: var(--color-text-secondary);
   padding: 3rem;
 }
 
 .menu-error {
-  color: #e74c3c;
+  color: var(--color-error);
 }
 
 @media (max-width: 1024px) {
