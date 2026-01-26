@@ -1,6 +1,8 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 import Button from '../Button/Button';
+import LanguageDropdown from '../LanguageDropdown/LanguageDropdown';
 import { selectCartItemCount } from '../../store/cartSlice';
 import { selectCurrentUser, logoutUser } from '../../store/authSlice';
 import { useTheme } from '../../context/ThemeContext';
@@ -15,6 +17,7 @@ function Header() {
   const cartCount = useSelector((state: RootState) => selectCartItemCount(state));
   const currentUser = useSelector((state: RootState) => selectCurrentUser(state));
   const { theme, toggleTheme } = useTheme();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -50,7 +53,7 @@ function Header() {
             onClick={() => handleNavClick('/')}
             active={isActive('/')}
           >
-            Home
+            {t('header.home')}
           </Button>
           <Button 
             variant="secondary" 
@@ -58,13 +61,13 @@ function Header() {
             onClick={() => handleNavClick('/menu')}
             active={isActive('/menu')}
           >
-            Menu
+            {t('header.menu')}
           </Button>
           <Button 
             variant="secondary" 
             className="nav-button"
           >
-            Company
+            {t('header.company')}
           </Button>
           {currentUser ? (
             <Button 
@@ -72,7 +75,7 @@ function Header() {
               className="nav-button"
               onClick={handleLogout}
             >
-              Logout
+              {t('header.logout')}
             </Button>
           ) : (
             <Button 
@@ -81,9 +84,12 @@ function Header() {
               onClick={() => handleNavClick('/login')}
               active={isActive('/login')}
             >
-              Login
+              {t('header.login')}
             </Button>
           )}
+        </nav>
+
+        <div className="header-actions">
           <button
             className="theme-toggle"
             onClick={toggleTheme}
@@ -91,16 +97,13 @@ function Header() {
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
           >
             <span aria-hidden="true">{theme === 'light' ? '🌙' : '☀️'}</span>
-            <span className="theme-toggle-sr-only">
-              {theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-            </span>
           </button>
-        </nav>
-
-        <div className="cart-container" onClick={handleCartClick} style={{ cursor: 'pointer' }}>
-          <div className="cart-icon">
-            <img src={cartSrc} alt="Cart" className="cart-svg" />
-            <span className="cart-counter">{cartCount}</span>
+          <LanguageDropdown />
+          <div className="cart-container" onClick={handleCartClick} style={{ cursor: 'pointer' }}>
+            <div className="cart-icon">
+              <img src={cartSrc} alt="Cart" className="cart-svg" />
+              <span className="cart-counter">{cartCount}</span>
+            </div>
           </div>
         </div>
       </div>

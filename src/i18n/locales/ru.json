@@ -1,0 +1,44 @@
+{
+  "header": {
+    "home": "Главная",
+    "menu": "Меню",
+    "company": "Компания",
+    "login": "Войти",
+    "logout": "Выйти"
+  },
+  "hero": {
+    "title": "Вкусная еда и еда на вынос,",
+    "titleHighlight": "доставка",
+    "titleEnd": "прямо к вашей двери.",
+    "description": "Lorem Ipsum — это текст-рыба, часто используемый в печати и веб-дизайне. Lorem Ipsum является стандартным текстом-рыбой в отрасли с 1500-х годов.",
+    "placeOrder": "Сделать заказ",
+    "trustpilotAlt": "Trustpilot",
+    "ratingScore": "4.8 из 5",
+    "ratingText": "на основе 2000+ отзывов",
+    "heroImageAlt": "Вкусная еда и мобильный заказ"
+  },
+  "footer": {
+    "description": "Шаблон для доставки еды для малого и среднего бизнеса.",
+    "company": "КОМПАНИЯ",
+    "template": "ШАБЛОН",
+    "flowbase": "FLOWBASE",
+    "home": "Главная",
+    "order": "Заказ",
+    "faq": "FAQ",
+    "contact": "Контакты",
+    "styleGuide": "Руководство по стилю",
+    "changelog": "Журнал изменений",
+    "licence": "Лицензия",
+    "webflowUniversity": "Webflow Университет",
+    "moreCloneables": "Больше шаблонов",
+    "builtBy": "Создано",
+    "poweredBy": "Работает на"
+  },
+  "language": {
+    "select": "Выберите язык",
+    "en": "Английский",
+    "ru": "Русский",
+    "pl": "Польский"
+  }
+}
+
