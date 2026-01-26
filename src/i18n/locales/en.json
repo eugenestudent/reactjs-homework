@@ -1,0 +1,44 @@
+{
+  "header": {
+    "home": "Home",
+    "menu": "Menu",
+    "company": "Company",
+    "login": "Login",
+    "logout": "Logout"
+  },
+  "hero": {
+    "title": "Beautiful food & takeaway,",
+    "titleHighlight": "delivered",
+    "titleEnd": "to your door.",
+    "description": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500.",
+    "placeOrder": "Place an Order",
+    "trustpilotAlt": "Trustpilot",
+    "ratingScore": "4.8 out of 5",
+    "ratingText": "based on 2000+ reviews",
+    "heroImageAlt": "Delicious food and mobile ordering"
+  },
+  "footer": {
+    "description": "Takeaway & Delivery template for small - medium businesses.",
+    "company": "COMPANY",
+    "template": "TEMPLATE",
+    "flowbase": "FLOWBASE",
+    "home": "Home",
+    "order": "Order",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "styleGuide": "Style Guide",
+    "changelog": "Changelog",
+    "licence": "Licence",
+    "webflowUniversity": "Webflow University",
+    "moreCloneables": "More Cloneables",
+    "builtBy": "Built by",
+    "poweredBy": "Powered by"
+  },
+  "language": {
+    "select": "Select language",
+    "en": "English",
+    "ru": "Russian",
+    "pl": "Polish"
+  }
+}
+

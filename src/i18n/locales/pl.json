@@ -1,0 +1,44 @@
+{
+  "header": {
+    "home": "Strona główna",
+    "menu": "Menu",
+    "company": "Firma",
+    "login": "Zaloguj",
+    "logout": "Wyloguj"
+  },
+  "hero": {
+    "title": "Pyszne jedzenie i dania na wynos,",
+    "titleHighlight": "dostawa",
+    "titleEnd": "prosto pod Twoje drzwi.",
+    "description": "Lorem Ipsum to standardowy tekst stosowany w przemyśle drukarskim i składzie publikacji. Lorem Ipsum jest standardowym tekstem w branży od XVI wieku.",
+    "placeOrder": "Złóż zamówienie",
+    "trustpilotAlt": "Trustpilot",
+    "ratingScore": "4.8 na 5",
+    "ratingText": "na podstawie ponad 2000 opinii",
+    "heroImageAlt": "Pyszne jedzenie i zamawianie mobilne"
+  },
+  "footer": {
+    "description": "Szablon do zamawiania i dostawy dla małych i średnich firm.",
+    "company": "FIRMA",
+    "template": "SZABLON",
+    "flowbase": "FLOWBASE",
+    "home": "Strona główna",
+    "order": "Zamówienie",
+    "faq": "FAQ",
+    "contact": "Kontakt",
+    "styleGuide": "Przewodnik stylu",
+    "changelog": "Dziennik zmian",
+    "licence": "Licencja",
+    "webflowUniversity": "Uniwersytet Webflow",
+    "moreCloneables": "Więcej szablonów",
+    "builtBy": "Stworzone przez",
+    "poweredBy": "Napędzane przez"
+  },
+  "language": {
+    "select": "Wybierz język",
+    "en": "Angielski",
+    "ru": "Rosyjski",
+    "pl": "Polski"
+  }
+}
+
